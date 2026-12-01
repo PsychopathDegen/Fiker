@@ -1,15 +1,988 @@
-<span class="brand-name">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gezmi Events creates unforgettable concerts, festivals, cultural experiences and brand experiences across Ethiopia and Africa.">
+  <meta name="theme-color" content="#130d12">
+
+  <!-- Open Graph / Social Previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gezmi Events | Creating Moments. Connecting Africa.">
+  <meta property="og:description" content="An African event experience company based in Addis Ababa, Ethiopia—bringing people, brands and cultures together.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=1200&q=85">
+
+  <title>Gezmi Events | Creating Moments. Connecting Africa.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #130d12;
+      --wine: #541d35;
+      --gold: #d8b879;
+      --cream: #f5f0e8;
+      --muted: #c2b6bc;
+      --line: rgba(216, 184, 121, 0.25);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--cream);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :is(a, button, input, select, textarea):focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 48px));
+      margin: auto;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      line-height: 1.12;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(3.2rem, 8vw, 7rem);
+      max-width: 900px;
+      letter-spacing: -0.045em;
+    }
+
+    h2 {
+      font-size: clamp(2.35rem, 5vw, 4.3rem);
+      letter-spacing: -0.035em;
+    }
+
+    h3 {
+      font-size: 1.55rem;
+    }
+
+    p {
+      color: var(--muted);
+    }
+
+    .gold {
+      color: var(--gold);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 22px;
+      border: 1px solid var(--gold);
+      color: var(--ink);
+      background: var(--gold);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: background 0.25s, color 0.25s, transform 0.25s, border-color 0.25s;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: transparent;
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: var(--cream);
+      border-color: rgba(245, 240, 232, 0.45);
+    }
+
+    .btn.secondary:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    /* HEADER AND NAVIGATION */
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 20;
+      background: rgba(19, 13, 18, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    nav {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+          .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+
+    .service {
+      background: #1b1119;
+      padding: 38px 32px 42px;
+      min-height: 265px;
+      transition: background 0.25s;
+    }
+
+    .service:hover {
+      background: #281724;
+    }
+
+    .service-number {
+      color: var(--gold);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+    }
+
+    .service h3 {
+      margin: 25px 0 13px;
+    }
+
+    .service p {
+      font-size: 0.91rem;
+      margin: 0;
+    }
+
+    /* FEATURED EXPERIENCE */
+
+    .experience {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .experience-visual {
+      min-height: 490px;
+      background:
+        linear-gradient(0deg, rgba(19, 13, 18, 0.2), rgba(19, 13, 18, 0.05)),
+        url("https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=85") center/cover;
+      position: relative;
+    }
+
+    .experience-tag {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      background: var(--gold);
+      color: var(--ink);
+      padding: 12px 16px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+    }
+
+    .experience-copy p {
+      margin: 22px 0;
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 28px 0 34px;
+    }
+
+    .feature-list li {
+      border-bottom: 1px solid var(--line);
+      padding: 12px 0;
+      color: #e4dce0;
+      font-size: 0.9rem;
+    }
+
+    .feature-list li::before {
+      content: "✦";
+      color: var(--gold);
+      margin-right: 13px;
+    }
+
+    /* PARTNERSHIPS */
+
+    .partner-band {
+      background: linear-gradient(115deg, #40182c, #21131d 70%);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .partner-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .partner-content p {
+      max-width: 590px;
+      margin: 18px 0 0;
+    }
+
+    .values {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 55px;
+    }
+
+    .value {
+      border-top: 1px solid var(--gold);
+      padding-top: 20px;
+    }
+
+    .value h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .value p {
+      font-size: 0.85rem;
+      margin: 0;
+    }
+
+    /* CONTACT */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 80px;
+    }
+
+    .contact-details {
+      margin-top: 35px;
+    }
+
+    .contact-item {
+      padding: 17px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact-item small {
+      display: block;
+      color: var(--gold);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.65rem;
+      margin-bottom: 5px;
+    }
+
+    .contact-item a,
+    .contact-item span {
+      color: #eee5e9;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-item a:hover {
+      color: var(--gold);
+    }
+
+    .contact-form {
+      background: #1b1119;
+      border: 1px solid var(--line);
+      padding: 34px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      background: #120c11;
+      border: 1px solid rgba(245, 240, 232, 0.22);
+      padding: 14px;
+      color: var(--cream);
+      font: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      border-color: var(--gold);
+    }
+
+    .field textarea {
+      min-height: 125px;
+      resize: vertical;
+    }
+          .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .form-status {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      background: #120c11;
+      color: var(--cream);
+      font-size: 0.85rem;
+      display: none;
+    }
+
+    .form-status.visible {
+      display: block;
+    }
+
+    .form-status a {
+      color: var(--gold);
+      text-decoration: underline;
+    }
+
+    .form-note {
+      font-size: 0.75rem;
+      margin: 14px 0 0;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 35px 0;
+      border-top: 1px solid var(--line);
+      background: #0d090d;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .footer-row p {
+      font-size: 0.75rem;
+      margin: 0;
+    }
+
+    .socials {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .socials a {
+      font-size: 0.72rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .socials a:hover,
+    .back-top:hover {
+      color: var(--cream);
+    }
+
+    .back-top {
+      color: var(--muted);
+      font-size: 0.72rem;
+    }
+
+    /* TABLET & MOBILE */
+
+    @media (max-width: 900px) {
+      .navlinks {
+        gap: 15px;
+      }
+
+      .navlinks a {
+        font-size: 0.65rem;
+      }
+
+      .intro-grid,
+      .experience,
+      .contact-grid {
+        gap: 45px;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .values {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        width: min(100% - 36px, 560px);
+      }
+
+      nav {
+        min-height: 72px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .navlinks {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        padding: 20px 24px 26px;
+        background: #160f15;
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+      }
+
+      .navlinks.open {
+        display: flex;
+      }
+
+      .navlinks a {
+        font-size: 0.78rem;
+      }
+
+      .nav-cta {
+        text-align: center;
+      }
+
+      .hero {
+        min-height: 730px;
+        padding: 130px 0 70px;
+        background-position: 58% center;
+      }
+
+      .hero-copy {
+        font-size: 0.98rem;
+      }
+
+      .hero-note {
+        margin-top: 55px;
+        gap: 13px 22px;
+      }
+
+      section {
+        padding: 82px 0;
+      }
+
+      .intro-grid,
+      .experience,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .intro-image {
+        min-height: 370px;
+        margin-right: 15px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service {
+        min-height: auto;
+      }
+
+      .experience-visual {
+        min-height: 350px;
+      }
+
+      .partner-content {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .values {
+        gap: 30px 18px;
+      }
+
+      .contact-form {
+        padding: 24px;
+      }
+
+      .stat-row {
+        gap: 10px;
+      }
+
+      .stat strong {
+        font-size: 1.6rem;
+      }
+
+      .stat span {
+        font-size: 0.59rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="container">
+    <nav aria-label="Main navigation">
+
+      <a class="brand" href="#home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span class="brand-name">
+          Gezmi Events
+          <small>Experiences • Culture • Connection</small>
+        </span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="navLinks">
+        ☰
+      </button>
+      <div class="navlinks" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#services">What We Do</a>
+        <a href="#experiences">Experiences</a>
+        <a href="#partnerships">Partnerships</a>
+        <a class="nav-cta" href="#contact">Let's Connect</a>
+      </div>
+
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" id="home">
+    <div class="container hero-content">
+      <div class="eyebrow">An African event experience company</div>
+
+      <h1>
+        Creating moments.<br>
+        <span class="gold">Connecting Africa.</span>
+      </h1>
+
+      <p class="hero-copy">
+        We bring people, brands and cultures together through
+        unforgettable events. From high-energy concerts to meaningful
+        brand experiences, we create moments that move people.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn" href="#experiences">
+          Explore our experiences <span aria-hidden="true">↗</span>
+        </a>
+        <a class="btn secondary" href="#contact">
+          Work with us
+        </a>
+      </div>
+
+      <div class="hero-note">
+        <span>Based in Ethiopia</span>
+        <span>Inspired by Africa</span>
+        <span>Built for connection</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container intro-grid">
+
+      <div
+        class="intro-image"
+        role="img"
+        aria-label="Live audience enjoying an event">
+      </div>
+
+      <div class="intro-copy">
+        <div class="eyebrow">Who we are</div>
+
+        <h2>
+          More than events.<br>
+          <span class="gold">We create impact.</span>
+        </h2>
+
+        <p>
+          Gezmi Events is an event and experience company based in
+          Ethiopia, driven by a passion for bringing people together.
+          We develop and deliver memorable experiences that celebrate
+          creativity, culture, entertainment and community.
+        </p>
+
+        <p>
+          Our ambition is to grow from Ethiopia to the wider African
+          market—building collaborations, creating opportunities and
+          connecting audiences through experiences that matter.
+        </p>
+
+        <div class="stat-row">
+          <div class="stat">
+            <strong>01</strong>
+            <span>Creative thinking</span>
+          </div>
+
+          <div class="stat">
+            <strong>02</strong>
+            <span>Meaningful connection</span>
+          </div>
+
+          <div class="stat">
+            <strong>AF</strong>
+            <span>Africa-focused vision</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark-panel" id="services">
+    <div class="container">
+
+      <div class="section-head">
+        <div class="eyebrow">What we do</div>
+
+        <h2>
+          Ideas brought to life.<br>
+          <span class="gold">Experiences made memorable.</span>
+        </h2>
+
+        <p>
+          We combine creative direction, event planning and trusted
+          partnerships to deliver experiences from the first idea
+          to the final moment.
+        </p>
+      </div>
+
+      <div class="services-grid">
+
+        <article class="service">
+          <span class="service-number">01 / LIVE</span>
+          <h3>Concerts &amp; Festivals</h3>
+          <p>
+            Live music, entertainment and large-scale gatherings
+            designed to energise audiences and create lasting memories.
+          </p>
+        </article>
+
+        <article class="service">
+          <span class="service-number">02 / CULTURE</span>
+          <h3>Cultural Experiences</h3>
+          <p>
+            Events that celebrate identity, creativity and the diversity
+            of communities across Ethiopia and Africa.
+          </p>
+        </article>
+
+        <article class="service">
+          <span class="service-number">03 / BRAND</span>
+          <h3>Brand Experiences</h3>
+          <p>
+            Engaging activations and experiences that help brands
+            connect with people in authentic, memorable ways.
+          </p>
+        </article>
+        <article class="service">
+          <span class="service-number">04 / CORPORATE</span>
+          <h3>Corporate Events</h3>
+          <p>
+            Professional gatherings, launches, conferences and special
+            occasions delivered with care and precision.
+          </p>
+        </article>
+
+        <article class="service">
+          <span class="service-number">05 / PRODUCTION</span>
+          <h3>Event Production</h3>
+          <p>
+            Creative planning and coordination across programming,
+            staging, production, talent and event-day operations.
+          </p>
+        </article>
+
+        <article class="service">
+          <span class="service-number">06 / COMMUNITY</span>
+          <h3>Community Experiences</h3>
+          <p>
+            Purpose-led events that encourage participation, wellbeing,
+            collaboration and a stronger sense of community.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="experiences">
+    <div class="container experience">
+
+      <div class="experience-visual">
+        <div class="experience-tag">
+          Inaugural Edition • Addis Ababa
+        </div>
+      </div>
+
+      <div class="experience-copy">
+        <div class="eyebrow">Featured experience</div>
+
+        <h2>
+          Introducing <span class="gold">AFEX Tour</span>
+        </h2>
+
+        <p>
+          AFEX Tour — African Fitness Experience Tour — is an ambitious
+          celebration of fitness, culture and unity. Bringing together
+          trainers, athletes, fitness communities, music and
+          entertainment, AFEX aims to make movement a shared African
+          experience.
+        </p>
+
+        <ul class="feature-list">
+          <li>Mass workouts and group fitness experiences</li>
+          <li>African and international coaches and fitness talent</li>
+          <li>Afro dance fitness, DJs and live entertainment</li>
+          <li>Sports, wellness and lifestyle brand experiences</li>
+          <li>A platform for community, culture and connection</li>
+        </ul>
+
+        <a class="btn" href="#contact" data-interest="Sponsorship">
+          Partner with AFEX <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="partner-band" id="partnerships">
+    <div class="container">
+
+      <div class="partner-content">
+        <div>
+          <div class="eyebrow">Let's build something together</div>
+
+          <h2>
+            Great experiences<br>
+            are <span class="gold">built together.</span>
+          </h2>
+
+          <p>
+            We welcome conversations with sponsors, brands, venues,
+            creative teams, institutions, media partners, talent and
+            organisations that share our belief in the power of
+            bringing people together.
+          </p>
+        </div>
+
+        <a class="btn" href="#contact" data-interest="Event partnership">
+          Become a partner <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="values">
+        <div class="value">
+          <h3>Collaboration</h3>
+          <p>Building strong relationships that make ambitious ideas possible.</p>
+        </div>
+
+        <div class="value">
+          <h3>Creativity</h3>
+          <p>Developing distinctive experiences with a clear point of view.</p>
+        </div>
+
+        <div class="value">
+          <h3>Culture</h3>
+          <p>Celebrating the stories, talent and energy of our communities.</p>
+        </div>
+
+        <div class="value">
+          <h3>Growth</h3>
+          <p>Creating opportunities and connections across African markets.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container contact-grid">
+
+      <div>
+        <div class="eyebrow">Contact us</div>
+
+        <h2>
+          Let's create<br>
+          <span class="gold">what's next.</span>
+        </h2>
+        <p>
+          Have an event idea, partnership proposal or collaboration
+          in mind? Tell us a little about it. We'd love to hear from you.
+        </p>
+
+        <div class="contact-details">
+          <div class="contact-item">
+            <small>Email</small>
+            <a href="mailto:Gezmievents3112@gmail.com">
+              Gezmievents3112@gmail.com
+            </a>
+          </div>
+
+          <div class="contact-item">
+            <small>Phone / WhatsApp</small>
+            <a href="tel:+251987363131">+251 987 363 131</a>
+            <br>
+            <a href="tel:+251944172112">+251 944 172 112</a>
+          </div>
+
+          <div class="contact-item">
+            <small>Location</small>
+            <span>Addis Ababa, Ethiopia</span>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+
+        <div class="field">
+          <label for="name">Your name</label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            placeholder="Name"
+            required>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="you@example.com"
+            required>
+        </div>
+
+        <div class="field">
+          <label for="interest">I'm interested in</label>
+          <select id="interest" name="interest">
+            <option value="Event partnership">Event partnership</option>
+            <option value="Sponsorship">Sponsorship</option>
+            <option value="Event booking">Event booking</option>
+            <option value="Media and talent collaboration">Media and talent collaboration</option>
+            <option value="Other enquiry">Other enquiry</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message">Your message</label>
+          <textarea
+            id="message"
+            name="message"
+            placeholder="Tell us about your idea..."
+            required></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn" type="submit">
+            Send your enquiry <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+
+        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+
+        <p class="form-note">
+          Opens your email client with your enquiry pre-filled, or lets you
+          copy the message directly if no mail app is configured.
+        </p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container footer-row">
+
+    <a class="brand" href="#home">
+      <span class="brand-mark" aria-hidden="true">G</span>
+
+      <span class="brand-name">
         Gezmi Events
         <small>Creating moments. Connecting Africa.</small>
       </span>
     </a>
 
     <div class="socials">
-      <a href="https://www.instagram.com/gezmi_events/"
-        target="_blank" rel="noopener">Instagram</a>
+      <a
+        href="https://www.instagram.com/gezmi_events/"
+        target="_blank"
+        rel="noopener noreferrer">Instagram</a>
 
-      <a href="https://www.tiktok.com/@gezmi_events"
-        target="_blank" rel="noopener">TikTok</a>
+      <a
+        href="https://www.tiktok.com/@gezmi_events"
+        target="_blank"
+        rel="noopener noreferrer">TikTok</a>
 
       <a href="mailto:Gezmievents3112@gmail.com">Email</a>
     </div>
@@ -27,47 +1000,84 @@
   const menuToggle = document.getElementById('menuToggle');
   const navLinks = document.getElementById('navLinks');
 
+  function closeMenu(returnFocus = false) {
+    navLinks.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.textContent = '☰';
+    if (returnFocus) {
+      menuToggle.focus();
+    }
+  }
+
   menuToggle.addEventListener('click', () => {
     const isOpen = navLinks.classList.toggle('open');
-
     menuToggle.setAttribute('aria-expanded', String(isOpen));
     menuToggle.textContent = isOpen ? '×' : '☰';
   });
+        navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => closeMenu(false));
+  });
 
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-      menuToggle.textContent = '☰';
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+      closeMenu(true);
+    }
+  });
+
+  // Pre-select the matching dropdown option when clicking contextual CTAs
+  document.querySelectorAll('[data-interest]').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const interestSelect = document.getElementById('interest');
+      if (interestSelect) {
+        interestSelect.value = trigger.dataset.interest;
+      }
     });
   });
 
-  document.getElementById('year').textContent =
-    new Date().getFullYear();
+  document.getElementById('year').textContent = new Date().getFullYear();
 
-  document.getElementById('contactForm').addEventListener(
-    'submit',
-    event => {
-      event.preventDefault();
+  const contactForm = document.getElementById('contactForm');
+  const formStatus = document.getElementById('formStatus');
 
-      const data = new FormData(event.currentTarget);
+  contactForm.addEventListener('submit', async event => {
+    event.preventDefault();
 
-      const subject = encodeURIComponent(
-        'Website enquiry: ' + data.get('interest')
-      );
+    const data = new FormData(event.currentTarget);
+    const name = String(data.get('name') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const interest = String(data.get('interest') || '').trim();
+    const message = String(data.get('message') || '').trim();
 
-      const body = encodeURIComponent(
-        'Name: ' + data.get('name') + '\n' +
-        'Email: ' + data.get('email') + '\n' +
-        'Interest: ' + data.get('interest') + '\n\n' +
-        data.get('message')
-      );
+    const plainText =
+      Name: ${name}\n +
+      Email: ${email}\n +
+      Interest: ${interest}\n\n +
+      ${message};
 
-      window.location.href =
-        'mailto:Gezmievents3112@gmail.com?subject=' +
-        subject + '&body=' + body;
+    const mailtoUrl =
+      mailto:Gezmievents3112@gmail.com?subject=${encodeURIComponent('Website enquiry: ' + interest)} +
+      &body=${encodeURIComponent(plainText)};
+
+    // Copy enquiry text to clipboard so webmail users never lose their message
+    let copied = false;
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(plainText);
+        copied = true;
+      } catch (_) {
+        copied = false;
+      }
     }
-  );
+
+    formStatus.innerHTML =
+      Opening your email app to send to <strong>Gezmievents3112@gmail.com</strong>.  +
+      (copied
+        ? Your message has also been copied to your clipboard—if your email app doesn't open, <a href="${mailtoUrl}">click here</a> or paste it into your webmail.
+        : If your email app doesn't open automatically, <a href="${mailtoUrl}">click here</a> or email us directly.);
+    formStatus.classList.add('visible');
+
+    window.location.href = mailtoUrl;
+  });
 </script>
 
 </body>
